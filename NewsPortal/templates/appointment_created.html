@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+{% load cache %}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новая новость в вашей подписке</title>
+    <style>
+    {% cache 60 body %}
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+    {% endcache %}
+    {% cache 60 header %}
+        .header {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+    {% endcache %}
+    {% cache 60 content %}
+        .content {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+    {% endcache %}
+    {% cache 60 button %}
+        .button {
+            display: inline-block;
+            background-color: #3498db;
+            color: white !important;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+    {% endcache %}
+    {% cache 60 footer %}
+        .footer {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            text-align: center;
+            margin-top: 30px;
+        }
+    {% endcache %}
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h2>Новая новость в вашей подписке!</h2>
+    </div>
+
+    <div class="content">
+        <p>Здравствуйте, {{ user.username }}!</p>
+
+        <p>В категории <strong>{{ appointment.category }}</strong> опубликована свежая новость:</p>
+
+        <h3>{{ appointment.name_of_post }}</h3>
+
+        <p>{{ appointment.text_of_post|truncatechars:100 }}</p>
+
+        <p>
+            <a href="{{ post_url }}" class="button">
+                Читать полную статью →
+            </a>
+        </p>
+    </div>
+
+    <div class="footer">
+        <p>Это автоматическое уведомление. Пожалуйста, не отвечайте на это письмо.</p>
+        <p><a href="{{ unsubscribe_url }}">Отписаться от рассылок</a></p>
+    </div>
+</body>
+</html>

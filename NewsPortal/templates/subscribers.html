@@ -1,0 +1,41 @@
+{% extends 'default.html' %}
+
+{% block title %}Подписка на категории{% endblock title %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="header text-center mb-4">
+        <h1>Все доступные категории</h1>
+        <p>Вы подписаны на <strong>{{ subscribed_ids|length }}</strong> категорий</p>
+    </div>
+
+    {% if categories %}
+        <div class="categories-list">
+            {% for category in categories %}
+                <div class="category-item d-flex justify-content-between align-items-center p-3 border-bottom">
+                    <div class="category-name">
+                <strong>{{ category.name }}</strong>
+            </div>
+            <form method="post" action="{% url 'list_subscribers' %}" class="subscribe-form">
+                {% csrf_token %}
+                <input type="hidden" name="category_id" value="{{ category.id }}">
+                <button type="submit"
+                        class="btn btn-sm
+                {% if category.id in subscribed_ids %}btn-danger{% else %}btn-success{% endif %}">
+                    {% if category.id in subscribed_ids %}
+                <i class="fas fa-bell-slash me-2"></i>Отписаться
+            {% else %}
+                <i class="fas fa-bell me-2"></i>Подписаться
+            {% endif %}
+        </button>
+    </form>
+</div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info text-center">
+            На данный момент категории отсутствуют
+        </div>
+    {% endif %}
+</div>
+{% endblock content %}

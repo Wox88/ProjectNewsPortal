@@ -1,0 +1,54 @@
+{% extends 'default.html' %}
+
+{% load Censor_filter %}
+
+{% load costom_tags %}
+
+{% block title %}
+News
+{% endblock title %}
+
+
+{% block content %}
+    <h1>Все новости</h1>
+    <h1>Колличество новостей: {{ news|length }}</h1>
+    <hr>
+    {% if news %}
+        <table>
+            <tr>
+                <td>Название</td>
+                <td>Время публикации</td>
+                <td>Содержание</td>
+            </tr>
+            {% for post in news %}
+            <tr>
+                <td>{{ post.name_of_post }}</td>
+                <td>{{ time_now|date:'d M Y' }}</td>
+                <td>{{ post.text_of_post|censor }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <h2>Нет публикаций</h2>
+    {% endif %}
+
+
+   {% if page_obj.has_previous %}
+       <a href="?{% url_replace page=1 %}=1">1</a>
+       {% if page_obj.previous_page_number != 1 %}
+           ...
+           <a href="?page={{ page_obj.previous_page_number }}">{{ page_obj.previous_page_number }}</a>
+       {% endif %}
+   {% endif %}
+
+   {{ page_obj.number }}
+
+   {% if page_obj.has_next %}
+       <a href="?page={{ page_obj.next_page_number }}">{{ page_obj.next_page_number }}</a>
+       {% if paginator.num_pages != page_obj.next_page_number %}
+           ...
+           <a href="?page={{ page_obj.paginator.num_pages }}">{{ page_obj.paginator.num_pages }}</a>
+       {% endif %}
+    {% endif %}
+
+{% endblock content %}

@@ -1,0 +1,15 @@
+{% extends 'default.html' %}
+
+{% load Censor_filter %}
+
+{% block title %}
+post
+{% endblock title %}
+
+
+{% block content %}
+    <h1>{{ post.name_of_post }}</h1>
+    <hr>
+    <h1>{{ time_now|date:'d M Y' }}</h1>
+    <h1>{{ post.text_of_post|censor }}</h1>
+{% endblock content %}

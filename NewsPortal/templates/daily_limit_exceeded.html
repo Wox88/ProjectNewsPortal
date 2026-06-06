@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Превышен лимит публикаций</title>
+</head>
+<body>
+    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
+        <h2 style="color: #d32f2f;">Превышен лимит публикаций</h2>
+        <p>Здравствуйте, <strong>{{ user.username }}</strong>!</p>
+        <p>Вы не можете публиковать более 3 постов в сутки.</p>
+        <p>Сегодня вы уже опубликовали <strong>{{ post_count }} новостей</strong>.</p>
+        <p style="color: #666; font-size: 14px;">
+            Это автоматическое уведомление. Пожалуйста, не отвечайте на это письмо.
+        </p>
+    </div>
+</body>
+</html>

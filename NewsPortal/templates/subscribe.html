@@ -1,0 +1,27 @@
+{% extends 'default.html' %}
+
+{% block content %}
+<h1>Ваши подписки</h1>
+<hr>
+
+<p>Количество подписок: <strong>{{ total_subscriptions }}</strong></p>
+
+{% if object_list %}
+    <ul class="list-group">
+        {% for category in object_list %}
+            <li class="list-group-item">
+                {{ category.name }}
+                <form method="POST" action="{% url 'subscribe' %}" style="display:inline;">
+                    {% csrf_token %}
+                    <input type="hidden" name="category_id" value="{{ category.id }}">
+                    <button type="submit" class="btn btn-link">
+                        Отписаться
+                    </button>
+                </form>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p class="no-categories">Вы не подписаны ни на одну категорию.</p>
+{% endif %}
+{% endblock content %}

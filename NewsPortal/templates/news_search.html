@@ -1,0 +1,32 @@
+{% extends 'default.html' %}
+
+{% block title %}
+post
+{% endblock title %}
+
+
+{% block content %}
+    <form action="" method="get">
+       {{ filterset.form.as_p }}
+       <input type="submit" value="Найти" />
+   </form>
+    <hr>
+    {% if filterset.qs %}
+        <table>
+            <tr>
+                <td>Название</td>
+                <td>Время публикации</td>
+                <td>Содержание</td>
+            </tr>
+            {% for post in filterset.qs %}
+            <tr>
+                <td>{{ post.name_of_post }}</td>
+                <td>{{ time_now|date:'d M Y' }}</td>
+                <td>{{ post.text_of_post }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <h2>Нет публикаций</h2>
+    {% endif %}
+{% endblock content %}

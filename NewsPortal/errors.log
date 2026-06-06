@@ -1,0 +1,46 @@
+2026-05-29 17:18:07,031 ERROR Internal Server Error: /news/index/upgrade/ D:\Users\az027\PycharmProjects\project_dir\venv\Lib\site-packages\django\utils\log.py
+(<class 'django.contrib.auth.models.Group.DoesNotExist'>, DoesNotExist('Group matching query does not exist.'), <traceback object at 0x000001BF24019900>)
+Traceback (most recent call last):
+  File "D:\Users\az027\PycharmProjects\project_dir\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Users\az027\PycharmProjects\project_dir\venv\Lib\site-packages\django\core\handlers\base.py", line 198, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Users\az027\PycharmProjects\project_dir\venv\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Users\az027\PycharmProjects\project_dir\NewsPortal\news\views.py", line 236, in upgrade_me
+    authors_group = Group.objects.get(name='authors')
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Users\az027\PycharmProjects\project_dir\venv\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Users\az027\PycharmProjects\project_dir\venv\Lib\site-packages\django\db\models\query.py", line 639, in get
+    raise self.model.DoesNotExist(
+django.contrib.auth.models.Group.DoesNotExist: Group matching query does not exist.
+2026-05-29 17:18:07,037 ERROR "GET /news/index/upgrade/ HTTP/1.1" 500 89394 D:\Users\az027\PycharmProjects\project_dir\venv\Lib\site-packages\django\utils\log.py
+None
+2026-05-29 17:18:55,326 ERROR Internal Server Error: /news/index/upgrade/ D:\Users\az027\PycharmProjects\project_dir\venv\Lib\site-packages\django\utils\log.py
+(<class 'django.contrib.auth.models.Group.DoesNotExist'>, DoesNotExist('Group matching query does not exist.'), <traceback object at 0x000001BF24498040>)
+Traceback (most recent call last):
+  File "D:\Users\az027\PycharmProjects\project_dir\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Users\az027\PycharmProjects\project_dir\venv\Lib\site-packages\django\core\handlers\base.py", line 198, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Users\az027\PycharmProjects\project_dir\venv\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Users\az027\PycharmProjects\project_dir\NewsPortal\news\views.py", line 236, in upgrade_me
+    authors_group = Group.objects.get(name='authors')
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Users\az027\PycharmProjects\project_dir\venv\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Users\az027\PycharmProjects\project_dir\venv\Lib\site-packages\django\db\models\query.py", line 639, in get
+    raise self.model.DoesNotExist(
+django.contrib.auth.models.Group.DoesNotExist: Group matching query does not exist.
+2026-05-29 17:18:55,328 ERROR "GET /news/index/upgrade/ HTTP/1.1" 500 89125 D:\Users\az027\PycharmProjects\project_dir\venv\Lib\site-packages\django\utils\log.py
+None
